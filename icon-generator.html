@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        .canvas-container {
+            display: none;
+        }
+        .output {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        .icon-preview {
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #eee;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container"></div>
+    <div class="output"></div>
+
+    <script>
+        // Configuration for all icon sizes
+        const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        let completedIcons = 0;
+
+        // Create base image from Logo2.jpg
+        const baseImage = new Image();
+        baseImage.src = 'Logo2.jpg';
+
+        baseImage.onload = function() {
+            // Process each icon size
+            iconSizes.forEach(size => {
+                createIcon(baseImage, size);
+            });
+        };
+
+        function createIcon(sourceImage, size) {
+            // Create canvas for this size
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Calculate the scaling to maintain aspect ratio while filling the square
+            const scale = Math.max(
+                size / sourceImage.width,
+                size / sourceImage.height
+            );
+
+            // Calculate positioning to center the image
+            const x = (size - sourceImage.width * scale) / 2;
+            const y = (size - sourceImage.height * scale) / 2;
+
+            // Optional: Add a background color matching UG theme
+            ctx.fillStyle = '#003366';
+            ctx.fillRect(0, 0, size, size);
+
+            // Draw the image centered and scaled
+            ctx.drawImage(
+                sourceImage,
+                x, y,
+                sourceImage.width * scale,
+                sourceImage.height * scale
+            );
+
+            // Convert to PNG and add to page for saving
+            const output = document.querySelector('.output');
+            const iconContainer = document.createElement('div');
+            iconContainer.className = 'icon-preview';
+            
+            const img = document.createElement('img');
+            img.src = canvas.toDataURL('image/png');
+            
+            const label = document.createElement('p');
+            label.textContent = `${size}x${size} icon`;
+            
+            iconContainer.appendChild(img);
+            iconContainer.appendChild(label);
+            output.appendChild(iconContainer);
+
+            // Save icon functionality would go here in a full implementation
+            canvas.toBlob(blob => {
+                // In a real implementation, you would save this blob to a file
+                console.log(`Generated ${size}x${size} icon`);
+                completedIcons++;
+                
+                if (completedIcons === iconSizes.length) {
+                    console.log('All icons generated!');
+                }
+            }, 'image/png');
+        }
+    </script>
+</body>
+</html>

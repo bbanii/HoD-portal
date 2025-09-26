@@ -1,0 +1,35 @@
+{
+  "name": "UG HoD Dashboard",
+  "short_name": "HoD App",
+  "description": "University of Ghana Head of Department Management System",
+  "start_url": "./index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#003366",
+  "theme_color": "#003366",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "Logo2.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Course Management",
+      "short_name": "Courses",
+      "description": "Manage department courses",
+      "url": "./index.html#course-management",
+      "icons": [{ "src": "./icons/courses.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Lecturer Assignment",
+      "short_name": "Lecturers",
+      "description": "Assign lecturers to courses",
+      "url": "./index.html#lecturer-assignment",
+      "icons": [{ "src": "./icons/lecturers.png", "sizes": "192x192" }]
+    }
+  ]
+}

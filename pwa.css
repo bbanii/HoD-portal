@@ -1,0 +1,127 @@
+/* PWA-specific styles */
+
+/* Navigation footer with status and install button */
+.nav-footer {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Connection status indicator */
+.connection-status {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.connection-status i {
+  margin-right: 8px;
+}
+
+.connection-status.online {
+  color: var(--success);
+}
+
+.connection-status.offline {
+  color: var(--warning);
+}
+
+/* Install button */
+.install-button {
+  display: none; /* Hidden by default, shown via JavaScript */
+  width: 100%;
+  padding: 10px;
+  background: var(--ug-gold);
+  color: var(--ug-blue);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.install-button:hover {
+  background: var(--ug-dark-gold);
+}
+
+.install-button i {
+  margin-right: 8px;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    padding: var(--space-sm);
+    z-index: 1000;
+  }
+
+  nav.expanded {
+    height: 100vh;
+  }
+
+  .logo-container {
+    margin-bottom: var(--space-sm);
+  }
+
+  main {
+    margin-left: 0;
+    margin-bottom: 60px; /* Space for bottom nav */
+    padding: var(--space-sm);
+  }
+
+  #main-nav {
+    display: none;
+  }
+
+  nav.expanded #main-nav {
+    display: block;
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  /* Card adjustments for mobile */
+  .card-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .card {
+    padding: var(--space-md);
+  }
+
+  /* Form adjustments for mobile */
+  .form-group {
+    margin-bottom: var(--space-sm);
+  }
+
+  input, select, textarea {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  /* Table adjustments for mobile */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  /* Modal adjustments for mobile */
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+    margin: 5vh auto;
+  }
+}

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University of Ghana Head of Department Management System">
+  <meta name="theme-color" content="#003366">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="HoD App">
+  
+  <title>HOD Dashboard</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="hod.css">
+  <link rel="stylesheet" href="course-search.css">
+  <link rel="stylesheet" href="pwa.css">
+  <link rel="stylesheet" href="mobile.css">
+  
+  <!-- PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="HoD App">
+  <meta name="apple-mobile-web-app-title" content="HoD App">
+  <meta name="theme-color" content="#003366">
+  <meta name="msapplication-navbutton-color" content="#003366">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="msapplication-starturl" content="./index.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  <!-- PWA icons -->
+  <link rel="icon" type="image/jpeg" href="Logo2.jpg">
+  
+  <!-- Apple specific PWA tags -->
+  <link rel="apple-touch-icon" href="Logo2.jpg">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Navigation Sidebar -->
+    <nav>
+      <div class="logo-container">
+        <img src="Logo2.jpg" alt="University Logo" class="logo">
+        <h1 class="heading">HEAD OF DEPARTMENT</h1>
+      </div>
+      
+      <ul id="main-nav">
+        <li><a href="#course-management" class="active"><i class="fas fa-chalkboard-teacher"></i> Course Management</a></li>
+        <li><a href="#lecturer-assignment"><i class="fas fa-user-tie"></i> Lecturer Assignment</a></li>
+        <li><a href="#documents"><i class="fas fa-folder"></i> Documents</a></li>
+        <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="#profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+        <li><a href="login.html" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+      
+      <div class="nav-footer">
+        <div id="connection-status" class="connection-status online">
+          <i class="fas fa-wifi"></i> <span>Online</span>
+        </div>
+        <button id="install-button" class="install-button hidden">
+          <i class="fas fa-download"></i> Install App
+        </button>
+      </div>
+
+      <div class="hamburger-menu" id="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+      <!-- Course Management Section -->
+      <section id="course-management">
+        <h2>Course Management</h2>
+        
+        <div class="card-container">
+          <div class="card">
+            <h3>Create New Course</h3>
+            <form id="create-course-form">
+              <div class="form-group">
+                <label for="course-code">Course Code</label>
+                <input type="text" id="course-code" required>
+              </div>
+              <div class="form-group">
+                <label for="course-name">Course Name</label>
+                <input type="text" id="course-name" required>
+              </div>
+              <div class="form-group">
+                <label for="course-credits">Credit Hours</label>
+                <input type="number" id="course-credits" min="1" max="6" required>
+              </div>
+              <button type="submit" class="submit-btn">Create Course</button>
+            </form>
+          </div>
+          
+          <div class="card">
+            <h3>Department Courses</h3>
+            <ul class="course-list" id="department-courses">
+              <!-- Courses will be loaded here -->
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Lecturer Assignment Section -->
+      <section id="lecturer-assignment">
+        <h2>Lecturer Assignment</h2>
+        
+        <div class="card-container">
+          <div class="card">
+            <h3>Assign Lecturer to Course</h3>
+            <form id="assign-lecturer-form">
+              <div class="form-group">
+                <label for="lecturer-select">Select Lecturer</label>
+                <select id="lecturer-select" required>
+                  <option value="">Choose lecturer</option>
+                  <!-- Lecturers will be loaded here -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="course-search">Search Course</label>
+                <div class="search-container">
+                  <input type="text" id="course-search" placeholder="Search for a course..." autocomplete="off" required>
+                  <input type="hidden" id="selected-course-id" name="courseId" required>
+                  <div id="course-search-results" class="search-results"></div>
+                </div>
+              </div>
+             
+              <div class="form-group">
+                <label for="level-select">Level</label>
+                <select id="level-select" required>
+                  <option value="">Select level</option>
+                  <option value="100">100</option>
+                  <option value="200">200</option>
+                  <option value="300">300</option>
+                  <option value="400">400</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester" required>
+                  <option value="first">First Semester</option>
+                  <option value="second">Second Semester</option>
+                </select>
+              </div>
+              <button type="submit" class="submit-btn">Assign Lecturer</button>
+            </form>
+          </div>
+          
+          <div class="card">
+            <h3>Current Assignments</h3>
+            <table id="lecturer-assignments">
+              <thead>
+                <tr>
+                  <th>Lecturer</th>
+                  <th>Course</th>
+                  <th>Year</th>
+                  <th>Semester</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Assignments will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      
+      <!-- Documents Section -->
+      <section id="documents">
+        <h2>Department Documents</h2>
+        
+        <!-- Document Management Header -->
+        <div class="documents-header">
+          <div class="breadcrumb-nav">
+            <span class="breadcrumb-item active">
+              <i class="fas fa-home"></i> My Documents
+            </span>
+          </div>
+          <div class="document-actions">
+            <button class="action-btn primary" id="create-folder-btn">
+              <i class="fas fa-folder-plus"></i> New Folder
+            </button>
+            <button class="action-btn secondary" id="upload-document-btn">
+              <i class="fas fa-upload"></i> Upload Document
+            </button>
+          </div>
+        </div>
+
+        <!-- Search and Filter Bar -->
+        <div class="documents-toolbar">
+          <div class="search-container">
+            <div class="input-with-icon">
+              <i class="fas fa-search"></i>
+              <input type="text" id="document-search" placeholder="Search documents and folders...">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Document Grid View -->
+        <div class="documents-container">
+
+          <!-- My Documents Section (includes folders) -->
+          <div class="document-category" id="my-documents">
+            <!-- Will be populated by JavaScript -->
+          </div>
+
+          <!-- Shared Documents Section -->
+          <div class="document-category" id="shared-documents">
+            <h3><i class="fas fa-share-alt"></i> Shared with Me</h3>
+            <div class="shared-files-grid">
+              <!-- Will be populated by JavaScript -->
+            </div>
+            <div class="pagination-controls" id="shared-files-pagination">
+              <!-- Pagination will be added here -->
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="documents-empty-state">
+            <div class="empty-icon">
+              <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>No Documents Found</h3>
+            <p>No documents or folders found. Start by creating a new folder or uploading your first document.</p>
+            <div class="empty-actions">
+              <button class="action-btn primary" onclick="document.getElementById('create-folder-btn').click()">
+                <i class="fas fa-folder-plus"></i> Create Folder
+              </button>
+              <button class="action-btn secondary" onclick="document.getElementById('upload-document-btn').click()">
+                <i class="fas fa-upload"></i> Upload Document
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Create Folder Modal -->
+      <div class="modal hidden" id="create-folder-modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3><i class="fas fa-folder-plus"></i> Create New Folder</h3>
+            <button class="modal-close" type="button">&times;</button>
+          </div>
+          <form id="create-folder-form">
+            <div class="modal-body">
+              <div class="form-group">
+                <label for="folder-name">Folder Name</label>
+                <input type="text" id="folder-name" required placeholder="Enter folder name" maxlength="50">
+                <small>Maximum 50 characters. Only letters, numbers, spaces, hyphens, and underscores allowed.</small>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" onclick="closeModal('create-folder-modal')">Cancel</button>
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-folder-plus"></i> Create Folder
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Share Document Modal -->
+      <div class="modal hidden" id="share-document-modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3><i class="fas fa-share"></i> Share Document</h3>
+            <button class="modal-close" type="button">&times;</button>
+          </div>
+          <form id="share-document-form">
+            <input type="hidden" id="share-document-id">
+            <div class="modal-body">
+              <h4 class="share-document-title"></h4>
+              <div class="form-group">
+                <label for="share-role-filter">Filter by Role</label>
+                <select id="share-role-filter" title="Filter users by role">
+                  <option value="">All Roles</option>
+                  <option value="Lecturer">Lecturers</option>
+                  <option value="Student">Students</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="share-search-input">Search Users</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="share-search-input" placeholder="Search by name or email..." title="Search for users">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Select Users to Share With</label>
+                <select id="share-users-select" multiple required title="Select users to share with" aria-label="Select users to share with">
+                  <!-- Users will be loaded dynamically -->
+                </select>
+                <small>Hold Ctrl/Cmd to select multiple users</small>
+                <div class="users-pagination">
+                  <span class="pagination-info"></span>
+                  <div class="pagination-controls">
+                    <button type="button" class="page-btn prev-page" disabled>
+                      <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="page-numbers"></div>
+                    <button type="button" class="page-btn next-page" disabled>
+                      Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" onclick="closeModal('share-document-modal')">Cancel</button>
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-share"></i> Share Document
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Upload Document Modal -->
+      <div class="modal hidden" id="upload-document-modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3><i class="fas fa-upload"></i> Upload Document</h3>
+            <button class="modal-close" type="button">&times;</button>
+          </div>
+          <form id="upload-document-form">
+            <div class="modal-body">
+              <div class="form-group">
+                <label for="upload-folder-select">Destination Folder</label>
+                <select id="upload-folder-select" title="Select destination folder">
+                  <option value="">My Documents</option>
+                  <!-- Folders will be loaded here -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="document-title">Document Title</label>
+                <input type="text" id="document-title" required placeholder="Enter document title" maxlength="100">
+              </div>
+              <div class="form-group">
+                <label for="document-description">Description (Optional)</label>
+                <textarea id="document-description" placeholder="Brief description of the document" rows="3" maxlength="300"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="document-file">Select File</label>
+                <div class="file-upload-area" id="file-upload-area">
+                  <input type="file" id="document-file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.gif">
+                  <div class="file-upload-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drop files here or <span class="file-link">browse</span></p>
+                    <small>Supported formats: PDF, Word, Excel, PowerPoint, Text, Images</small>
+                    <small>Maximum file size: 10MB</small>
+                  </div>
+                </div>
+                <div class="file-info hidden" id="file-info">
+                  <div class="file-preview">
+                    <i class="file-icon"></i>
+                    <div class="file-details">
+                      <span class="file-name"></span>
+                      <span class="file-size"></span>
+                    </div>
+                    <button type="button" class="remove-file" onclick="removeSelectedFile()" title="Remove selected file">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" onclick="closeModal('upload-document-modal')">Cancel</button>
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-upload"></i> Upload Document
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Notifications Section -->
+      <section id="notifications">
+        <h2>Notifications</h2>
+        
+        <div class="card-container">
+          <div class="card">
+            <h3>Send Notification</h3>
+            <form id="send-notification-form">
+              <div class="form-group">
+                <label>Notification Type</label>
+                <div class="radio-group">
+                  <label>
+                    <input type="radio" name="notification-type" value="specific" checked>
+                    Send to Specific Users
+                  </label>
+                  <label>
+                    <input type="radio" name="notification-type" value="department">
+                    Send to Department Roles
+                  </label>
+                </div>
+              </div>
+              
+              <div class="form-group" id="specific-users-group">
+                <label for="notification-recipients">Select Users</label>
+                <select id="notification-recipients" multiple>
+                  <!-- Users will be loaded dynamically -->
+                </select>
+                <small>Hold Ctrl/Cmd to select multiple users</small>
+              </div>
+              
+              <div class="form-group hidden" id="department-roles-group">
+                <label>Select Roles</label>
+                <div class="checkbox-group">
+                  <label>
+                    <input type="checkbox" name="department-roles" value="HoD">
+                    Head of Department
+                  </label>
+                  <label>
+                    <input type="checkbox" name="department-roles" value="Lecturer">
+                    Lecturers
+                  </label>
+                  <label>
+                    <input type="checkbox" name="department-roles" value="Student">
+                    Students
+                  </label>
+                  <label>
+                    <input type="checkbox" name="department-roles" value="Admin">
+                    Admins
+                  </label>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="notification-title">Title</label>
+                <input type="text" id="notification-title" required>
+              </div>
+              <div class="form-group">
+                <label for="notification-message">Message</label>
+                <textarea id="notification-message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Send Notification</button>
+            </form>
+          </div>
+          
+          <div class="card">
+            <h3>Received Notifications</h3>
+            <div class="filters">
+              <select id="notification-filter" title="Filter notifications by type">
+                <option value="">All Notifications</option>
+                <option value="unread">Unread</option>
+                <option value="read">Read</option>
+              </select>
+            </div>
+            <ul class="notification-list" id="sent-notifications">
+              <!-- Notifications will be loaded here -->
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Profile Section -->
+      <section id="profile">
+        <h2>Profile Management</h2>
+        
+        <div class="card-container">
+          <div class="card">
+            <h3>Profile Information</h3>
+            <div id="profile-info">
+              <div class="profile-field">
+                <label>Name:</label>
+                <span id="profile-name">Loading...</span>
+              </div>
+              <div class="profile-field">
+                <label>Email:</label>
+                <span id="profile-email">Loading...</span>
+              </div>
+              <div class="profile-field">
+                <label>Role:</label>
+                <span id="profile-role">Loading...</span>
+              </div>
+              <div class="profile-field">
+                <label>Department:</label>
+                <span id="profile-department">Loading...</span>
+              </div>
+              <div class="profile-field">
+                <label>Last Login:</label>
+                <span id="profile-last-login">Loading...</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3>Change Password</h3>
+            <form id="change-password-form">
+              <div class="form-group">
+                <label for="current-password">Current Password</label>
+                <input type="password" id="current-password" required>
+              </div>
+              <div class="form-group">
+                <label for="new-password">New Password</label>
+                <input type="password" id="new-password" required minlength="6">
+              </div>
+              <div class="form-group">
+                <label for="confirm-password">Confirm New Password</label>
+                <input type="password" id="confirm-password" required minlength="6">
+              </div>
+              <button type="submit" class="submit-btn">Change Password</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PWA splash screen -->
+  <div class="splash-screen" id="splash-screen">
+    <img src="Logo2.jpg" alt="App Logo">
+    <div class="loading-indicator"></div>
+  </div>
+
+  <!-- Offline notification -->
+  <div class="offline-notification hidden" id="offline-notification">
+    <i class="fas fa-wifi"></i>
+    <span>You are currently offline. Some features may be limited.</span>
+  </div>
+
+  <!-- Update notification -->
+  <div class="update-notification hidden" id="update-notification">
+    <i class="fas fa-sync"></i>
+    <span>A new version is available. Click to update.</span>
+  </div>
+
+  <script src="hod-auth.js"></script>
+  <script src="hod.js"></script>
+  <script src="pwa-init.js"></script>
+  <script>
+    checkHodAuth();
+    
+    // Hide splash screen after content loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden');
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
